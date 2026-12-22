@@ -1,9 +1,9 @@
 // A p5 layer, in the shape the p5 web editor produces: one folder, one
-// `sketch.js`, two global functions. Nothing about it is Sialk-specific except
-// the four lines that read `sialk` — and a sketch that never mentions Sialk
+// `sketch.js`, two global functions. Nothing about it is Operatour-specific except
+// the four lines that read `operatour` — and a sketch that never mentions Operatour
 // still runs, it just does not move to the music.
 //
-// p5 itself is supplied by Sialk, so this folder needs no library, no
+// p5 itself is supplied by Operatour, so this folder needs no library, no
 // `index.html` and no network.
 
 let hits = 0;
@@ -25,7 +25,7 @@ function setup() {
   // fader — and the sketch is the only thing that writes them.
   // Editing them from the surface arrives at v1, and this sketch does not
   // change when it does: the declaration is the whole contract.
-  window.sialk?.parameters.declare({
+  window.operatour?.parameters.declare({
     density: {
       type: 'number',
       label: 'Ring density',
@@ -45,13 +45,13 @@ function draw() {
   // the frame transparent, which is what lets the layers below show.
   clear();
 
-  const audio = window.sialk?.audio;
+  const audio = window.operatour?.audio;
   const level = audio?.level ?? 0;
   const bass = audio?.bass ?? 0;
 
   // The declared values, read every frame. The same object for the sketch's
   // whole life, mutated in place — never re-read from the host.
-  const values = window.sialk?.parameters.values ?? {};
+  const values = window.operatour?.parameters.values ?? {};
   const density = values.density ?? 14;
   const speed = values.speed ?? 1;
   const hue = values.hue ?? 0.6;
@@ -59,10 +59,10 @@ function draw() {
   // The sketch moves its own parameters, which is what the beta's Inspector
   // exists to show: density follows the bass, speed the broadband level, hue
   // drifts. Nothing on the surface is driving these — the sketch is.
-  if (window.sialk) {
-    window.sialk.parameters.values.density = 14 + bass * 40;
-    window.sialk.parameters.values.speed = 0.4 + level * 3;
-    window.sialk.parameters.values.hue = (frameCount / 3000) % 1;
+  if (window.operatour) {
+    window.operatour.parameters.values.density = 14 + bass * 40;
+    window.operatour.parameters.values.speed = 0.4 + level * 3;
+    window.operatour.parameters.values.hue = (frameCount / 3000) % 1;
   }
 
   // A ring per onset. `hits` is a monotonic counter, so a dropped frame loses

@@ -15,7 +15,7 @@ import {
  */
 
 const writer = (): ReturnType<typeof createContract> =>
-  createContract({ host: { name: 'sialk', version: '0.1.0' }, output: { width: 16, height: 9, fps: 60 } });
+  createContract({ host: { name: 'operatour', version: '0.1.0' }, output: { width: 16, height: 9, fps: 60 } });
 
 describe('onParameterDeclared', () => {
   it('fires with everything declared so far, not only the new ones', () => {

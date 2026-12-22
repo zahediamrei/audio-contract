@@ -4,10 +4,10 @@ import {
   createContract,
   installContract,
   readRequestedMajor,
-  type SialkGlobal,
-} from '@sialk/audio-contract';
-import { AudioAnalyser } from '@sialk/audio-engine';
-import type { ContractWriter } from '@sialk/audio-contract';
+  type OperatourGlobal,
+} from '@brcl/audio-contract';
+import { AudioAnalyser } from '@brcl/audio-engine';
+import type { ContractWriter } from '@brcl/audio-contract';
 import { connectSource, normaliseSource, type ShimSource } from './source.js';
 
 export interface ShimOptions {
@@ -24,16 +24,16 @@ export interface ShimOptions {
   schedule?: (callback: (timestampMs: number) => void) => void;
   /**
    * Major contract version this sketch expects. Defaults to reading
-   * `<meta name="sialk-contract">`, and to v1 when the page carries no tag.
+   * `<meta name="operatour-contract">`, and to v1 when the page carries no tag.
    */
   contractMajor?: number;
 }
 
 export interface ShimHandle {
-  /** True when a real Sialk host was already present and the shim stood down. */
+  /** True when a real Operatour host was already present and the shim stood down. */
   readonly passthrough: boolean;
-  /** The contract the sketch will read. Identical to `window.sialk`. */
-  readonly sialk: SialkGlobal;
+  /** The contract the sketch will read. Identical to `window.operatour`. */
+  readonly operatour: OperatourGlobal;
   stop(): void;
 }
 
@@ -51,17 +51,17 @@ const SHIM_VERSION = '1.0.0';
 let installed: ContractWriter | undefined;
 
 /**
- * Makes an existing sketch contract-compliant, and lets it run outside Sialk.
+ * Makes an existing sketch contract-compliant, and lets it run outside Operatour.
  *
  * The adoption barrier has to be minutes, not hours, so this is the whole
- * integration: one import, one call. Inside Sialk the host has already
+ * integration: one import, one call. Inside Operatour the host has already
  * installed the real contract and this stands down, which is what lets the same
  * file run on a laptop and on stage unchanged.
  */
 export async function installShim(options: ShimOptions = {}): Promise<ShimHandle> {
-  const existing = (globalThis as { sialk?: SialkGlobal }).sialk;
-  if (existing && existing.host?.name === 'sialk') {
-    return { passthrough: true, sialk: existing, stop: () => {} };
+  const existing = (globalThis as { operatour?: OperatourGlobal }).operatour;
+  if (existing && existing.host?.name === 'operatour') {
+    return { passthrough: true, operatour: existing, stop: () => {} };
   }
 
   // A sketch declares the major version it was written against, and a host
@@ -115,7 +115,7 @@ export async function installShim(options: ShimOptions = {}): Promise<ShimHandle
 
   return {
     passthrough: false,
-    sialk: writer.global,
+    operatour: writer.global,
     stop() {
       if (!running) return;
       running = false;

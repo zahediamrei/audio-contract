@@ -8,13 +8,13 @@ import {
 import { ContractEmitter } from './emitter.js';
 import { ParameterStore, describeDescriptors, type PlainDescriptors } from './parameters/index.js';
 import type {
-  SialkAudio,
-  SialkGlobal,
-  SialkHost,
-  SialkOutput,
-  SialkParameters,
-  SialkStem,
-  SialkTransport,
+  OperatourAudio,
+  OperatourGlobal,
+  OperatourHost,
+  OperatourOutput,
+  OperatourParameters,
+  OperatourStem,
+  OperatourTransport,
 } from './types.js';
 
 /** What a host hands the contract once per composited frame. */
@@ -69,7 +69,7 @@ export interface OutputInput {
 }
 
 export interface CreateContractOptions {
-  host: SialkHost;
+  host: OperatourHost;
   output: OutputInput;
   onListenerError?: (event: string, error: unknown) => void;
 }
@@ -83,7 +83,7 @@ export interface CreateContractOptions {
  * first measures them against the previous frame's interval.
  */
 export interface ContractWriter {
-  readonly global: SialkGlobal;
+  readonly global: OperatourGlobal;
   writeAudio(frame: AudioFrameInput): void;
   writeTransport(frame: TransportFrameInput): void;
   writeOutput(output: OutputInput): void;
@@ -133,14 +133,14 @@ export function createContract(options: CreateContractOptions): ContractWriter {
 
   // Always MAX_STEMS objects, allocated once — the identity rule again. A
   // sketch holds `stems[3]` from its first line; the host refills it in place.
-  const stems = Array.from({ length: MAX_STEMS }, (): Mutable<SialkStem> => ({
+  const stems = Array.from({ length: MAX_STEMS }, (): Mutable<OperatourStem> => ({
     level: 0,
     bass: 0,
     mid: 0,
     high: 0,
   }));
 
-  const audio: Mutable<SialkAudio> = {
+  const audio: Mutable<OperatourAudio> = {
     level: 0,
     bass: 0,
     mid: 0,
@@ -159,7 +159,7 @@ export function createContract(options: CreateContractOptions): ContractWriter {
     stemCount: 0,
   };
 
-  const transport: Mutable<SialkTransport> = {
+  const transport: Mutable<OperatourTransport> = {
     time: 0,
     elapsed: 0,
     delta: 0,
@@ -167,7 +167,7 @@ export function createContract(options: CreateContractOptions): ContractWriter {
     running: false,
   };
 
-  const output: Mutable<SialkOutput> = {
+  const output: Mutable<OperatourOutput> = {
     width: Math.max(1, Math.trunc(finite(options.output.width))),
     height: Math.max(1, Math.trunc(finite(options.output.height))),
     fps: Math.max(1, finite(options.output.fps)),
@@ -179,7 +179,7 @@ export function createContract(options: CreateContractOptions): ContractWriter {
   // comes back as a message for the host to report, and the sketch runs on
   // without that parameter — which is also how a v1 host meets a sketch written
   // against a later version that has types it does not know.
-  const parameters: SialkParameters = {
+  const parameters: OperatourParameters = {
     declare(descriptors) {
       const before = parameterStore.adopted;
       for (const message of parameterStore.declare(descriptors)) {
@@ -193,7 +193,7 @@ export function createContract(options: CreateContractOptions): ContractWriter {
     declared: parameterStore.declared,
   };
 
-  const global: SialkGlobal = {
+  const global: OperatourGlobal = {
     contractVersion: CONTRACT_VERSION,
     host: { name: options.host.name, version: options.host.version },
     audio,

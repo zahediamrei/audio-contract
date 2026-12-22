@@ -1,10 +1,10 @@
 import { LEVEL_TRAIL_FRAMES, MAX_STEMS, SPECTRUM_BINS } from './constants.js';
 
 /**
- * Runtime conformance check for a `window.sialk` candidate.
+ * Runtime conformance check for a `window.operatour` candidate.
  *
  * This exists because the contract is the asset. Anything claiming to host
- * Sialk content — the application, the shim, a third party — can be held to the
+ * Operatour content — the application, the shim, a third party — can be held to the
  * same check, and the tests hold every one of them to it.
  */
 export function checkConformance(candidate: unknown): string[] {
@@ -14,20 +14,20 @@ export function checkConformance(candidate: unknown): string[] {
   };
 
   if (typeof candidate !== 'object' || candidate === null) {
-    return ['window.sialk is not an object'];
+    return ['window.operatour is not an object'];
   }
-  const sialk = candidate as Record<string, unknown>;
+  const operatour = candidate as Record<string, unknown>;
 
-  if (typeof sialk['contractVersion'] !== 'string') fail('contractVersion is not a string');
-  if (typeof sialk['on'] !== 'function') fail('on() is missing');
-  if (typeof sialk['off'] !== 'function') fail('off() is missing');
+  if (typeof operatour['contractVersion'] !== 'string') fail('contractVersion is not a string');
+  if (typeof operatour['on'] !== 'function') fail('on() is missing');
+  if (typeof operatour['off'] !== 'function') fail('off() is missing');
 
-  const host = sialk['host'] as Record<string, unknown> | undefined;
+  const host = operatour['host'] as Record<string, unknown> | undefined;
   if (!host || typeof host['name'] !== 'string' || typeof host['version'] !== 'string') {
     fail('host must carry string name and version');
   }
 
-  const audio = sialk['audio'] as Record<string, unknown> | undefined;
+  const audio = operatour['audio'] as Record<string, unknown> | undefined;
   if (!audio) {
     fail('audio is missing');
   } else {
@@ -87,7 +87,7 @@ export function checkConformance(candidate: unknown): string[] {
     }
   }
 
-  const parameters = sialk['parameters'] as Record<string, unknown> | undefined;
+  const parameters = operatour['parameters'] as Record<string, unknown> | undefined;
   if (!parameters) {
     fail('parameters is missing');
   } else {
@@ -99,7 +99,7 @@ export function checkConformance(candidate: unknown): string[] {
     }
   }
 
-  const transport = sialk['transport'] as Record<string, unknown> | undefined;
+  const transport = operatour['transport'] as Record<string, unknown> | undefined;
   if (!transport) {
     fail('transport is missing');
   } else {
@@ -112,7 +112,7 @@ export function checkConformance(candidate: unknown): string[] {
     if (typeof transport['running'] !== 'boolean') fail('transport.running must be a boolean');
   }
 
-  const output = sialk['output'] as Record<string, unknown> | undefined;
+  const output = operatour['output'] as Record<string, unknown> | undefined;
   if (!output) {
     fail('output is missing');
   } else {
@@ -130,6 +130,6 @@ export function checkConformance(candidate: unknown): string[] {
 export function assertConformance(candidate: unknown): void {
   const problems = checkConformance(candidate);
   if (problems.length > 0) {
-    throw new Error(`sialk contract violation:\n  - ${problems.join('\n  - ')}`);
+    throw new Error(`operatour contract violation:\n  - ${problems.join('\n  - ')}`);
   }
 }

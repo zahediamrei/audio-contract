@@ -22,7 +22,7 @@
  */
 export const CONTRACT_VERSION = '1.2.0';
 
-/** Major version served when a sketch declares no `<meta name="sialk-contract">`. */
+/** Major version served when a sketch declares no `<meta name="operatour-contract">`. */
 export const CONTRACT_MAJOR = 1;
 
 /**

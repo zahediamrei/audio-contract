@@ -19,7 +19,7 @@ var ContractEmitter = class {
   #onListenerError;
   constructor(onListenerError) {
     this.#onListenerError = onListenerError ?? ((event, error) => {
-      console.error(`[sialk] listener for "${event}" threw`, error);
+      console.error(`[operatour] listener for "${event}" threw`, error);
     });
   }
   on = (event, listener) => {
@@ -422,7 +422,7 @@ function createContract(options) {
 
 // ../audio-contract/dist/install.js
 function readRequestedMajor(doc) {
-  const meta = doc.querySelector('meta[name="sialk-contract"]');
+  const meta = doc.querySelector('meta[name="operatour-contract"]');
   const content = meta?.getAttribute("content")?.trim();
   if (!content)
     return CONTRACT_MAJOR;
@@ -431,12 +431,12 @@ function readRequestedMajor(doc) {
 }
 var UnsupportedContractVersionError = class extends Error {
   constructor(requested, served) {
-    super(`This sketch asks for Sialk contract v${requested}; this host serves v${served}. A major version is never silently substituted.`);
+    super(`This sketch asks for Operatour contract v${requested}; this host serves v${served}. A major version is never silently substituted.`);
     this.name = "UnsupportedContractVersionError";
   }
 };
 function installContract(scope, contract) {
-  Object.defineProperty(scope, "sialk", {
+  Object.defineProperty(scope, "operatour", {
     value: contract,
     writable: false,
     configurable: false,
@@ -1107,9 +1107,9 @@ async function connectSource(source, fftSize) {
 var SHIM_VERSION = "1.0.0";
 var installed;
 async function installShim(options = {}) {
-  const existing = globalThis.sialk;
-  if (existing && existing.host?.name === "sialk") {
-    return { passthrough: true, sialk: existing, stop: () => {
+  const existing = globalThis.operatour;
+  if (existing && existing.host?.name === "operatour") {
+    return { passthrough: true, operatour: existing, stop: () => {
     } };
   }
   const requestedMajor = options.contractMajor ?? readRequestedMajorFromPage();
@@ -1145,7 +1145,7 @@ async function installShim(options = {}) {
   schedule(frame);
   return {
     passthrough: false,
-    sialk: writer.global,
+    operatour: writer.global,
     stop() {
       if (!running) return;
       running = false;

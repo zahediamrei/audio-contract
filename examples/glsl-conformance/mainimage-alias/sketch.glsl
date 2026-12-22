@@ -12,7 +12,7 @@ void mainImage(out vec4 outColour, in vec2 fragPos) {
   vec3 accumulated = vec3(0.0);
 
   for (int i = 0; i < 5; i++) {
-    uv = fract(uv * (1.4 + 0.25 * sialkBass)) - 0.5;
+    uv = fract(uv * (1.4 + 0.25 * operatourBass)) - 0.5;
     float d = length(uv) * exp(-length(seed));
     vec3 tint = palette(length(seed) + float(i) * 0.4 + iTime * 0.35);
     d = sin(d * 9.0 + iTime * 1.5) / 9.0;
@@ -21,7 +21,7 @@ void mainImage(out vec4 outColour, in vec2 fragPos) {
     accumulated += tint * d;
   }
 
-  float energy = 0.35 + 0.65 * sialkLevel;
+  float energy = 0.35 + 0.65 * operatourLevel;
   vec3 colour = accumulated * energy;
   float alpha = clamp(max(colour.r, max(colour.g, colour.b)), 0.0, 1.0);
   outColour = vec4(colour * alpha, alpha);

@@ -1,8 +1,8 @@
 import { CONTRACT_MAJOR } from './constants.js';
-import type { SialkGlobal } from './types.js';
+import type { OperatourGlobal } from './types.js';
 
 /**
- * Reads `<meta name="sialk-contract" content="1">`.
+ * Reads `<meta name="operatour-contract" content="1">`.
  *
  * A sketch declares the major version it was written against. Absent the tag,
  * the host serves the highest v1 — which is what every sketch written before
@@ -10,7 +10,7 @@ import type { SialkGlobal } from './types.js';
  * anything.
  */
 export function readRequestedMajor(doc: Pick<Document, 'querySelector'>): number {
-  const meta = doc.querySelector('meta[name="sialk-contract"]');
+  const meta = doc.querySelector('meta[name="operatour-contract"]');
   const content = meta?.getAttribute('content')?.trim();
   if (!content) return CONTRACT_MAJOR;
   const major = Number.parseInt(content, 10);
@@ -20,7 +20,7 @@ export function readRequestedMajor(doc: Pick<Document, 'querySelector'>): number
 export class UnsupportedContractVersionError extends Error {
   constructor(requested: number, served: number) {
     super(
-      `This sketch asks for Sialk contract v${requested}; this host serves v${served}. ` +
+      `This sketch asks for Operatour contract v${requested}; this host serves v${served}. ` +
         `A major version is never silently substituted.`,
     );
     this.name = 'UnsupportedContractVersionError';
@@ -30,12 +30,12 @@ export class UnsupportedContractVersionError extends Error {
 /**
  * Attaches the contract to a global scope.
  *
- * Rule 1 of the contract is that `window.sialk` exists before the sketch's
+ * Rule 1 of the contract is that `window.operatour` exists before the sketch's
  * first line runs — so this is called from a preload script, never from page
  * script, and never lazily.
  */
-export function installContract(scope: typeof globalThis, contract: SialkGlobal): void {
-  Object.defineProperty(scope, 'sialk', {
+export function installContract(scope: typeof globalThis, contract: OperatourGlobal): void {
+  Object.defineProperty(scope, 'operatour', {
     value: contract,
     writable: false,
     configurable: false,

@@ -2,7 +2,7 @@
  * Where the shim gets audio from.
  *
  * Both of the shim's dependencies — where audio comes from, and when frames
- * tick — are pluggable, because outside Sialk they genuinely vary. A sketch
+ * tick — are pluggable, because outside Operatour they genuinely vary. A sketch
  * author on a laptop wants the microphone; someone rendering a sketch to video
  * offline wants their own sample blocks and their own clock; a test wants both
  * to be deterministic. One seam serves all three.

@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { beforeAll, describe, expect, it } from 'vitest';
-import { assertConformance } from '@sialk/audio-contract';
+import { assertConformance } from '@brcl/audio-contract';
 import { installShim, type ShimAudioSource, type ShimHandle } from '../src/index.js';
 
 const SAMPLE_RATE = 48_000;
@@ -55,62 +55,62 @@ beforeAll(async () => {
 describe('installShim', () => {
   it('installs a conformant contract on the global before returning', () => {
     expect(handle.passthrough).toBe(false);
-    expect((globalThis as { sialk?: unknown }).sialk).toBe(handle.sialk);
-    expect(() => assertConformance(handle.sialk)).not.toThrow();
-    expect(handle.sialk.host).toEqual({ name: 'shim', version: '1.0.0' });
+    expect((globalThis as { operatour?: unknown }).operatour).toBe(handle.operatour);
+    expect(() => assertConformance(handle.operatour)).not.toThrow();
+    expect(handle.operatour.host).toEqual({ name: 'shim', version: '1.0.0' });
   });
 
   it('refuses to be replaced once installed', () => {
     expect(() => {
-      (globalThis as unknown as Record<string, unknown>)['sialk'] = { impostor: true };
+      (globalThis as unknown as Record<string, unknown>)['operatour'] = { impostor: true };
     }).toThrow();
   });
 
   it('takes the output surface from the canvas on the page', () => {
     advance(1);
-    expect(handle.sialk.output).toEqual({ width: 1280, height: 720, fps: 60 });
+    expect(handle.operatour.output).toEqual({ width: 1280, height: 720, fps: 60 });
   });
 
   it('advances the transport once per scheduled frame', () => {
-    const before = handle.sialk.transport.frame;
+    const before = handle.operatour.transport.frame;
     advance(10);
-    expect(handle.sialk.transport.frame).toBe(before + 10);
-    expect(handle.sialk.transport.elapsed).toBeGreaterThan(0);
-    expect(handle.sialk.transport.delta).toBeGreaterThan(0);
+    expect(handle.operatour.transport.frame).toBe(before + 10);
+    expect(handle.operatour.transport.elapsed).toBeGreaterThan(0);
+    expect(handle.operatour.transport.delta).toBeGreaterThan(0);
   });
 
   it('drives audio from the source, and stays conformant every frame', () => {
     advance(60);
-    expect(handle.sialk.audio.level).toBeGreaterThan(0);
-    expect(handle.sialk.audio.silent).toBe(false);
-    expect(handle.sialk.audio.levelTrail[0]).toBeCloseTo(handle.sialk.audio.level, 5);
-    expect(Math.max(...handle.sialk.audio.spectrum)).toBeGreaterThan(0);
-    expect(() => assertConformance(handle.sialk)).not.toThrow();
+    expect(handle.operatour.audio.level).toBeGreaterThan(0);
+    expect(handle.operatour.audio.silent).toBe(false);
+    expect(handle.operatour.audio.levelTrail[0]).toBeCloseTo(handle.operatour.audio.level, 5);
+    expect(Math.max(...handle.operatour.audio.spectrum)).toBeGreaterThan(0);
+    expect(() => assertConformance(handle.operatour)).not.toThrow();
   });
 
   it('keeps buffer identity stable, so a sketch can upload them every frame', () => {
-    const { spectrum, levelTrail } = handle.sialk.audio;
+    const { spectrum, levelTrail } = handle.operatour.audio;
     advance(30);
-    expect(handle.sialk.audio.spectrum).toBe(spectrum);
-    expect(handle.sialk.audio.levelTrail).toBe(levelTrail);
+    expect(handle.operatour.audio.spectrum).toBe(spectrum);
+    expect(handle.operatour.audio.levelTrail).toBe(levelTrail);
   });
 
   it('stops cleanly, closing the source and leaving the contract readable', () => {
     handle.stop();
-    const frame = handle.sialk.transport.frame;
+    const frame = handle.operatour.transport.frame;
 
     ticks = [];
     advance(5);
 
     expect(closed).toBe(true);
-    expect(handle.sialk.transport.frame).toBe(frame);
-    expect(() => assertConformance(handle.sialk)).not.toThrow();
+    expect(handle.operatour.transport.frame).toBe(frame);
+    expect(() => assertConformance(handle.operatour)).not.toThrow();
   });
 });
 
 describe('restarting', () => {
   it('reuses the same contract, so references a sketch destructured still work', async () => {
-    const first = handle.sialk;
+    const first = handle.operatour;
     const { audio: firstAudio, spectrum } = { audio: first.audio, spectrum: first.audio.spectrum };
 
     const again = await installShim({
@@ -119,12 +119,12 @@ describe('restarting', () => {
       schedule: (callback) => ticks.push(callback),
     });
 
-    expect(again.sialk).toBe(first);
-    expect(again.sialk.audio).toBe(firstAudio);
-    expect(again.sialk.audio.spectrum).toBe(spectrum);
+    expect(again.operatour).toBe(first);
+    expect(again.operatour.audio).toBe(firstAudio);
+    expect(again.operatour.audio.spectrum).toBe(spectrum);
 
     advance(30);
-    expect(again.sialk.audio.level).toBeGreaterThan(0);
+    expect(again.operatour.audio.level).toBeGreaterThan(0);
     again.stop();
   });
 
@@ -135,12 +135,12 @@ describe('restarting', () => {
       schedule: (callback) => ticks.push(callback),
     });
     advance(30);
-    expect(again.sialk.audio.level).toBeGreaterThan(0);
+    expect(again.operatour.audio.level).toBeGreaterThan(0);
 
     again.stop();
 
-    expect(again.sialk.audio.level).toBe(0);
-    expect(again.sialk.audio.bass).toBe(0);
-    expect(Math.max(...again.sialk.audio.spectrum)).toBe(0);
+    expect(again.operatour.audio.level).toBe(0);
+    expect(again.operatour.audio.bass).toBe(0);
+    expect(Math.max(...again.operatour.audio.spectrum)).toBe(0);
   });
 });

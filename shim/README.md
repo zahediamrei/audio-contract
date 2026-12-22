@@ -1,14 +1,14 @@
-# @sialk/shim
+# @brcl/shim
 
-**Run a Sialk sketch in a plain browser.**
+**Run an Operatour sketch in a plain browser.**
 
-Provides `window.sialk` from the microphone or an audio file, so a sketch can be
+Provides `window.operatour` from the microphone or an audio file, so a sketch can be
 written, tested and demonstrated without the Operatour application. Inside Operatour it
 does nothing at all — the host has already installed the real contract, and the
 shim stands aside rather than fighting it.
 
 ```js
-import { installShim } from '@sialk/shim';
+import { installShim } from './operatour-shim.js';
 
 // From the microphone, once the page has had a gesture.
 await installShim();
@@ -23,7 +23,7 @@ await installShim({ source: { kind: 'element', element: document.querySelector('
 Then write the sketch exactly as you would for Operatour:
 
 ```js
-const { audio, transport } = window.sialk;
+const { audio, transport } = window.operatour;
 ```
 
 `installShim` resolves to a handle whose `passthrough` is `true` when a real
@@ -48,16 +48,16 @@ output — that is the application. This is the development loop.
 
 ## Browser drop-in
 
-If you would rather not use a bundler, `dist/sialk-shim.js` is a single ESM file
+If you would rather not use a bundler, `dist/operatour-shim.js` is a single ESM file
 with everything inlined:
 
 ```html
 <script type="module">
-  import { installShim } from './sialk-shim.js';
+  import { installShim } from './operatour-shim.js';
   await installShim({ source: { kind: 'url', url: 'track.mp3' } });
 </script>
 ```
 
-See <https://www.sialk.net/contract> for the contract this implements.
+See [`contract/`](../contract) for the contract this implements.
 
 MIT licensed.

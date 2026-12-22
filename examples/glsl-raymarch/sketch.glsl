@@ -11,18 +11,18 @@ float sdBox(vec3 p, vec3 b) {
 }
 
 float map(vec3 p) {
-  p.xz *= rot(sialkTime * 0.25);
-  p.xy *= rot(sialkTime * 0.17);
+  p.xz *= rot(operatourTime * 0.25);
+  p.xy *= rot(operatourTime * 0.17);
   vec3 q = p;
   q = mod(q + 2.0, 4.0) - 2.0;
-  float pulse = 0.55 + 0.35 * sialkBass;
+  float pulse = 0.55 + 0.35 * operatourBass;
   float d = length(q) - pulse;
-  float b = sdBox(q, vec3(0.42 + 0.2 * sialkHigh));
+  float b = sdBox(q, vec3(0.42 + 0.2 * operatourHigh));
   d = max(d, -b);
-  float ripple = 0.06 * sin(8.0 * p.x + sialkTime * 2.0)
-               * sin(8.0 * p.y + sialkTime * 1.7)
+  float ripple = 0.06 * sin(8.0 * p.x + operatourTime * 2.0)
+               * sin(8.0 * p.y + operatourTime * 1.7)
                * sin(8.0 * p.z);
-  return d + ripple * (0.4 + sialkLevel);
+  return d + ripple * (0.4 + operatourLevel);
 }
 
 vec3 normalAt(vec3 p) {
@@ -46,7 +46,7 @@ float shadow(vec3 origin, vec3 direction) {
 }
 
 void main() {
-  vec2 uv = (gl_FragCoord.xy - 0.5 * sialkResolution) / sialkResolution.y;
+  vec2 uv = (gl_FragCoord.xy - 0.5 * operatourResolution) / operatourResolution.y;
   vec3 origin = vec3(0.0, 0.0, -3.2);
   vec3 direction = normalize(vec3(uv, 1.4));
 
@@ -71,8 +71,8 @@ void main() {
     float sh = shadow(p + n * 0.02, light);
     vec3 warm = vec3(0.85, 0.66, 0.42);
     vec3 cool = vec3(0.42, 0.62, 0.92);
-    colour = mix(cool, warm, 0.5 + 0.5 * sin(sialkTime * 0.4 + t));
-    colour *= 0.25 + diffuse * sh * (0.7 + 0.6 * sialkMid);
+    colour = mix(cool, warm, 0.5 + 0.5 * sin(operatourTime * 0.4 + t));
+    colour *= 0.25 + diffuse * sh * (0.7 + 0.6 * operatourMid);
     colour += rim * 0.5 * vec3(0.9, 0.8, 1.0);
     alpha = clamp(1.0 - t / 14.0, 0.0, 1.0);
   }

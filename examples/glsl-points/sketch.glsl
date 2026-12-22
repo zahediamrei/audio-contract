@@ -12,8 +12,8 @@
 #define POINTS 220
 
 void mainImage(out vec4 fragColor, in vec2 fragCoord) {
-  vec2 uv = (fragCoord - 0.5 * sialkResolution) / sialkResolution.y;
-  float t = sialkTime * 0.35;
+  vec2 uv = (fragCoord - 0.5 * operatourResolution) / operatourResolution.y;
+  float t = operatourTime * 0.35;
   vec3 col = vec3(0.0);
 
   for (int i = 0; i < POINTS; i++) {
@@ -25,7 +25,7 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
     float d = length(uv - p);
     float glow = 0.0016 / (d * d + 0.00004);
     vec3 tint = 0.55 + 0.45 * cos(6.2831 * (vec3(f * 0.013) + vec3(0.0, 0.33, 0.67)));
-    col += tint * glow * (0.55 + 0.45 * sialkLevel);
+    col += tint * glow * (0.55 + 0.45 * operatourLevel);
   }
 
   col = col / (1.0 + col);

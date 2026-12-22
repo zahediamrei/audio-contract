@@ -1,7 +1,7 @@
 {
-  "name": "@sialk/audio-contract",
+  "name": "@brcl/audio-contract",
   "version": "1.2.0",
-  "description": "The Sialk audio contract \u2014 the versioned window.sialk global that sketches are written against.",
+  "description": "The Operatour audio contract \u2014 the versioned window.operatour global that sketches are written against.",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -23,7 +23,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/sialkhq/audio-contract.git"
+    "url": "git+https://github.com/zahediamrei/audio-contract.git"
   },
-  "homepage": "https://www.sialk.net/contract"
+  "homepage": "https://github.com/zahediamrei/audio-contract"
 }

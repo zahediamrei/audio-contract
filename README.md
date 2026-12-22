@@ -1,9 +1,9 @@
-# The Sialk audio contract
+# The Operatour audio contract
 
-[Operatour](https://www.sialk.net/operatour) turns browser-made sketches — GLSL,
+Operatour turns browser-made sketches — GLSL,
 p5 and Three.js, with more to come — into live, audio-reactive instruments for
 the stage. It speaks
-to a sketch through one thing: `window.sialk`, an object that is present
+to a sketch through one thing: `window.operatour`, an object that is present
 before your first line runs and carries the music as ordinary numbers —
 loudness, three bands, a spectrum, onsets, tempo, and the phase of the beat.
 Since 1.1, how much of the moment is drums against notes (`percussive`,
@@ -20,24 +20,25 @@ with or without Operatour installed. All of it is MIT.
 | --- | --- |
 | `contract/` | **The specification** — frozen at v1. A published version never changes: additions are minor versions; anything else is a new major, served alongside v1, never replacing it. |
 | `audio-contract/` | The TypeScript source of the contract surface, with its conformance checker and the tests that freeze it. |
-| `shim/` | The browser shim. Load `shim/sialk-shim.js` in any page and `window.sialk` appears, fed by the page's own microphone or an `<audio>` element — so the same sketch runs on the web and on stage, unchanged. |
+| `shim/` | The browser shim. Load `shim/operatour-shim.js` in any page and `window.operatour` appears, fed by the page's own microphone or an `<audio>` element — so the same sketch runs on the web and on stage, unchanged. |
 | `examples/` | Working sketches — GLSL and p5 — including `existing-sketch/`, the same sketch before and after adopting the contract, with a byte-identical `draw()`. |
 
 ## The fastest start
 
 ```html
 <script type="module">
-  import { installShim } from './shim/sialk-shim.js';
-  await installShim(); // asks for the microphone; window.sialk is now live
+  import { installShim } from './shim/operatour-shim.js';
+  await installShim(); // asks for the microphone; window.operatour is now live
 </script>
 ```
 
-Then read `window.sialk.audio.level`, `.bands`, `.onBeat` — the spec in
+Then read `window.operatour.audio.level`, `.bands`, `.onBeat` — the spec in
 `contract/` names every field and the twelve guarantees a host makes.
 
-The contract is also published at https://www.sialk.net/contract, and Operatour's free public beta — where these sketches become layers you mix on a
-wall — is at https://www.sialk.net/operatour/beta. Operatour is made by
-[Sialk LTD](https://www.sialk.net), London.
+Operatour is made by
+[Busy Road Creative Limited](https://www.brcl.uk), London.
+
+The global was called by another name until December 2026; Operatour still answers sketches written that way.
 
 ## Licence
 

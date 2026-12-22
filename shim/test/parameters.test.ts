@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { beforeAll, describe, expect, it } from 'vitest';
-import { assertConformance } from '@sialk/audio-contract';
+import { assertConformance } from '@brcl/audio-contract';
 import { installShim, type ShimAudioSource, type ShimHandle } from '../src/index.js';
 
 /**
@@ -35,30 +35,30 @@ beforeAll(async () => {
 
 describe('parameters under the shim', () => {
   it('offers the surface a sketch declares against', () => {
-    expect(typeof handle.sialk.parameters.declare).toBe('function');
+    expect(typeof handle.operatour.parameters.declare).toBe('function');
   });
 
   it('holds a declared number at its default rather than crashing', () => {
-    handle.sialk.parameters.declare({ speed: { type: 'number', default: 2, min: 0, max: 4 } });
+    handle.operatour.parameters.declare({ speed: { type: 'number', default: 2, min: 0, max: 4 } });
 
-    expect(handle.sialk.parameters.values['speed']).toBe(2);
+    expect(handle.operatour.parameters.values['speed']).toBe(2);
   });
 
   it('gives a colour the same array shape the application would', () => {
-    handle.sialk.parameters.declare({ tint: { type: 'colour', default: '#ff0000' } });
+    handle.operatour.parameters.declare({ tint: { type: 'colour', default: '#ff0000' } });
 
-    expect(Array.from(handle.sialk.parameters.values['tint'] as Float32Array)).toEqual([
+    expect(Array.from(handle.operatour.parameters.values['tint'] as Float32Array)).toEqual([
       1, 0, 0, 1,
     ]);
   });
 
   it('starts a trigger at zero', () => {
-    handle.sialk.parameters.declare({ burst: { type: 'trigger' } });
+    handle.operatour.parameters.declare({ burst: { type: 'trigger' } });
 
-    expect(handle.sialk.parameters.values['burst']).toBe(0);
+    expect(handle.operatour.parameters.values['burst']).toBe(0);
   });
 
   it('stays conformant with parameters declared', () => {
-    expect(() => assertConformance(handle.sialk)).not.toThrow();
+    expect(() => assertConformance(handle.operatour)).not.toThrow();
   });
 });

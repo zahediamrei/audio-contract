@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <!-- Declares the contract major version this sketch was written against.
          Absent this tag, a host serves the highest v1. -->
-    <meta name="sialk-contract" content="1" />
-    <title>Sialk — minimal WebGL2 sketch</title>
-    <!--sialk:fonts-->
+    <meta name="operatour-contract" content="1" />
+    <title>Operatour — minimal WebGL2 sketch</title>
+    <!--operatour:fonts-->
     <link rel="stylesheet" href="../site.css" />
     <style>
       /* Only what is specific to a fullscreen sketch. Everything else is site.css. */
@@ -24,7 +24,7 @@
     </style>
   </head>
   <body>
-    <!--sialk:backlink-->
+    <!--operatour:backlink-->
     <canvas id="c"></canvas>
     <div class="sketch-start" id="start">
       Click anywhere to start — the browser needs a gesture before it will open the microphone
@@ -32,33 +32,33 @@
 
     <script type="module">
       // ─── The entire contract integration ─────────────────────────────────
-      // Outside Sialk this opens the microphone and provides window.sialk.
-      // Inside Sialk it does nothing — the host has already installed it.
+      // Outside Operatour this opens the microphone and provides window.operatour.
+      // Inside Operatour it does nothing — the host has already installed it.
       const start = document.getElementById('start');
-      if (window.sialk) {
+      if (window.operatour) {
         // A host has already installed the contract, so there is no gesture to
         // wait for and no microphone to ask about — the host provides the audio.
         // A sketch that waits for a click cannot be hosted: an offscreen browser
         // has nothing to click it.
         start.remove();
-        run(window.sialk);
+        run(window.operatour);
       } else {
         start.addEventListener('click', async () => {
           start.remove();
           // Loaded only when running outside a host. A hosted sketch must not
           // hard-depend on the shim: it is not served from the sketch's own
           // origin, and a failed static import stops the whole module.
-          const { installShim } = await import('../sialk-shim.js');
+          const { installShim } = await import('../operatour-shim.js');
           await installShim({ source: 'microphone' });
-          run(window.sialk);
+          run(window.operatour);
         });
       }
       // ─────────────────────────────────────────────────────────────────────
 
-      function run(sialk) {
+      function run(operatour) {
         // Destructure once. The contract guarantees these objects are the same
         // instances for the sketch's whole life, mutated in place.
-        const { audio, transport, output, parameters } = sialk;
+        const { audio, transport, output, parameters } = operatour;
 
         // ─── What the performer can play ─────────────────────────────────
         // Declared once, at startup. The host binds these to knobs, keys and
@@ -145,7 +145,7 @@
           flash *= 0.86;
 
           // The contract reports the surface actually being composited. Inside
-          // Sialk that is the projector, not this window.
+          // Operatour that is the projector, not this window.
           canvas.width = output.width;
           canvas.height = output.height;
           gl.viewport(0, 0, canvas.width, canvas.height);

@@ -3,9 +3,9 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="sialk-contract" content="1" />
-    <title>Sialk — Three.js sketch</title>
-    <!--sialk:fonts-->
+    <meta name="operatour-contract" content="1" />
+    <title>Operatour — Three.js sketch</title>
+    <!--operatour:fonts-->
     <link rel="stylesheet" href="../site.css" />
     <style>
       /* Only what is specific to a fullscreen sketch. Everything else is site.css. */
@@ -27,7 +27,7 @@
     </script>
   </head>
   <body>
-    <!--sialk:backlink-->
+    <!--operatour:backlink-->
     <div class="sketch-start" id="start">
       Click anywhere to start — the browser needs a gesture before it will open the microphone
     </div>
@@ -35,27 +35,27 @@
     <script type="module">
       import * as THREE from 'three';
       const start = document.getElementById('start');
-      if (window.sialk) {
+      if (window.operatour) {
         // A host has already installed the contract, so there is no gesture to
         // wait for and no microphone to ask about — the host provides the audio.
         // A sketch that waits for a click cannot be hosted: an offscreen browser
         // has nothing to click it.
         start.remove();
-        run(window.sialk);
+        run(window.operatour);
       } else {
         start.addEventListener('click', async () => {
           start.remove();
           // Loaded only when running outside a host. A hosted sketch must not
           // hard-depend on the shim: it is not served from the sketch's own
           // origin, and a failed static import stops the whole module.
-          const { installShim } = await import('../sialk-shim.js');
+          const { installShim } = await import('../operatour-shim.js');
           await installShim({ source: 'microphone' });
-          run(window.sialk);
+          run(window.operatour);
         });
       }
 
-      function run(sialk) {
-        const { audio, transport, output } = sialk;
+      function run(operatour) {
+        const { audio, transport, output } = operatour;
 
         const renderer = new THREE.WebGLRenderer({ antialias: true });
         renderer.setPixelRatio(1); // The contract already reports device pixels.
@@ -106,7 +106,7 @@
         let flash = 0;
 
         renderer.setAnimationLoop(() => {
-          // The output surface is the projector inside Sialk, this window outside it.
+          // The output surface is the projector inside Operatour, this window outside it.
           if (
             renderer.domElement.width !== output.width ||
             renderer.domElement.height !== output.height

@@ -1,7 +1,7 @@
 {
-  "name": "@sialk/shim",
+  "name": "@brcl/shim",
   "version": "1.0.0",
-  "description": "Run a Sialk sketch in a plain browser. Provides window.sialk from the microphone or an audio file; does nothing inside Operatour itself.",
+  "description": "Run an Operatour sketch in a plain browser. Provides window.operatour from the microphone or an audio file; does nothing inside Operatour itself.",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -19,20 +19,20 @@
   "sideEffects": false,
   "scripts": {
     "build": "tsc -b && pnpm run build:bundle",
-    "build:browser": "tsc -b && esbuild src/index.ts --bundle --format=esm --target=es2022 --outfile=dist/sialk-shim.js",
-    "build:bundle": "esbuild src/index.ts --bundle --format=esm --target=es2022 --external:@sialk/audio-contract --outfile=dist/index.js --allow-overwrite"
+    "build:browser": "tsc -b && esbuild src/index.ts --bundle --format=esm --target=es2022 --outfile=dist/operatour-shim.js",
+    "build:bundle": "esbuild src/index.ts --bundle --format=esm --target=es2022 --external:@brcl/audio-contract --outfile=dist/index.js --allow-overwrite"
   },
   "dependencies": {
-    "@sialk/audio-contract": "workspace:^"
+    "@brcl/audio-contract": "workspace:^"
   },
   "devDependencies": {
-    "@sialk/audio-engine": "workspace:*",
+    "@brcl/audio-engine": "workspace:*",
     "esbuild": "^0.25.0"
   },
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/sialkhq/audio-contract.git"
+    "url": "git+https://github.com/zahediamrei/audio-contract.git"
   },
-  "homepage": "https://www.sialk.net/contract"
+  "homepage": "https://github.com/zahediamrei/audio-contract"
 }

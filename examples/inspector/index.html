@@ -3,18 +3,18 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="sialk-contract" content="1" />
+    <meta name="operatour-contract" content="1" />
     <meta name="theme-color" content="#9cbcea" />
-    <title>Contract inspector — Sialk</title>
+    <title>Contract inspector — Operatour</title>
     <meta
       name="description"
-      content="Every field of the Sialk audio contract, live from your microphone."
+      content="Every field of the Operatour audio contract, live from your microphone."
     />
-    <!--sialk:fonts-->
+    <!--operatour:fonts-->
     <link rel="stylesheet" href="../site.css" />
   </head>
   <body>
-    <!--sialk:masthead-->
+    <!--operatour:masthead-->
 
     <main class="wrap inspector" id="inspector">
       <div class="head">
@@ -65,11 +65,11 @@
         <div id="log"><div class="empty">Nothing yet.</div></div>
       </section>
 
-      <!--sialk:footer-->
+      <!--operatour:footer-->
     </main>
 
     <script type="module">
-      import { installShim } from '../sialk-shim.js';
+      import { installShim } from '../operatour-shim.js';
 
       const METERS = ['level', 'bass', 'mid', 'high', 'onBeat'];
       const DETECTION = ['hits', 'bpm', 'bpmConfidence', 'silent'];
@@ -151,30 +151,30 @@
           return;
         }
 
-        const sialk = handle.sialk;
+        const operatour = handle.operatour;
         toggle.disabled = false;
         toggle.textContent = 'stop';
         toggle.classList.add('stop');
         inspector.classList.add('live');
-        who.textContent = `contract v${sialk.contractVersion} · host ${sialk.host.name}/${sialk.host.version}`;
+        who.textContent = `contract v${operatour.contractVersion} · host ${operatour.host.name}/${operatour.host.version}`;
         notice.textContent =
           sourceSelect.value === 'silent'
             ? 'Reading silence, which is a real reading: every field stays a number, and none of them is NaN.'
             : 'Reading your microphone. Nothing is recorded or sent anywhere.';
 
         unsubscribe = [
-          sialk.on('beat', (d) =>
+          operatour.on('beat', (d) =>
             log('beat', `bpm ${d.bpm.toFixed(1)} · confidence ${d.confidence.toFixed(2)}`),
           ),
-          sialk.on('onset', (d) =>
+          operatour.on('onset', (d) =>
             log('onset', `hits ${d.hits} · strength ${d.strength.toFixed(2)}`),
           ),
-          sialk.on('resize', (d) => log('resize', `${d.width}×${d.height}`)),
-          sialk.on('transport', (d) => log('transport', `running ${d.running}`)),
+          operatour.on('resize', (d) => log('resize', `${d.width}×${d.height}`)),
+          operatour.on('transport', (d) => log('transport', `running ${d.running}`)),
         ];
 
         frameRequest = requestAnimationFrame(function render() {
-          draw(sialk);
+          draw(operatour);
           frameRequest = requestAnimationFrame(render);
         });
       }
@@ -187,7 +187,7 @@
         handle.stop();
         // Draw once more so the panels show the zeroed contract rather than
         // the last live frame, which would read as current.
-        draw(handle.sialk);
+        draw(handle.operatour);
         handle = null;
 
         inspector.classList.remove('live');
@@ -198,8 +198,8 @@
       }
 
       // ── drawing ────────────────────────────────────────────────────────
-      function draw(sialk) {
-        const { audio, transport, output } = sialk;
+      function draw(operatour) {
+        const { audio, transport, output } = operatour;
 
         for (const name of METERS) {
           meterEls[name].fill.style.width = `${(audio[name] * 100).toFixed(1)}%`;

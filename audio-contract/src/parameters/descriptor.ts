@@ -164,7 +164,7 @@ export function describeDescriptors(
 /**
  * The inverse, back through `normaliseDescriptor` — so there is exactly one
  * place in the codebase that decides whether a descriptor is usable, and a set
- * arriving from a file written by a newer Sialk is treated the same as one a
+ * arriving from a file written by a newer Operatour is treated the same as one a
  * sketch has just declared.
  */
 export function adoptDescriptors(plain: PlainDescriptors | undefined): {

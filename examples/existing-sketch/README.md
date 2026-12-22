@@ -18,7 +18,7 @@ differently, none of them documented, and none of them portable anywhere.
 
 ```js
 await installShim({ source: 'microphone' });
-const { audio, transport, output } = window.sialk;
+const { audio, transport, output } = window.operatour;
 ```
 
 Two lines of setup and one destructure. The band folding, the smoothing and the

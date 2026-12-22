@@ -7,7 +7,7 @@ const contract = () =>
     output: { width: 1, height: 1, fps: 60 },
   });
 
-describe('window.sialk.parameters', () => {
+describe('window.operatour.parameters', () => {
   it('is present before a sketch declares anything', () => {
     expect(contract().global.parameters.values).toEqual({});
   });

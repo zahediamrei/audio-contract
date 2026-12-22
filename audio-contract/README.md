@@ -1,13 +1,13 @@
-# @sialk/audio-contract
+# @brcl/audio-contract
 
-**The versioned `window.sialk` global that sketches are written against.**
+**The versioned `window.operatour` global that sketches are written against.**
 
-A Sialk sketch is an ordinary web page. It does not import a framework, register
-a callback, or wait for anything: `window.sialk` is there before the first line
+An Operatour sketch is an ordinary web page. It does not import a framework, register
+a callback, or wait for anything: `window.operatour` is there before the first line
 of the sketch runs, and reading it costs nothing.
 
 ```js
-const { audio, transport } = window.sialk;
+const { audio, transport } = window.operatour;
 
 function frame() {
   requestAnimationFrame(frame);
@@ -42,7 +42,7 @@ room is correct and still.** Say so on screen rather than looking broken.
 ## Events, when polling is the wrong shape
 
 ```js
-const stop = window.sialk.on('beat', ({ bpm, confidence }) => {
+const stop = window.operatour.on('beat', ({ bpm, confidence }) => {
   if (confidence > 0.4) flash();
 });
 ```
@@ -56,14 +56,14 @@ Declare what your sketch exposes and the performer gets a control for each one â
 plus audio modulators and tempo-synced LFOs on top of it.
 
 ```js
-window.sialk.parameters.declare({
+window.operatour.parameters.declare({
   rings: { type: 'number', label: 'Rings', default: 14, min: 4, max: 40 },
   palette: { type: 'enum', label: 'Palette', options: ['warm', 'cold'], default: 'warm' },
   flash: { type: 'trigger', label: 'Flash' },
 });
 
 // Live values, mutated in place â€” read them in your frame loop.
-const { values } = window.sialk.parameters;
+const { values } = window.operatour.parameters;
 ring.count = values.rings;
 ```
 
@@ -72,17 +72,17 @@ has dialled in, so a sketch can be edited between soundcheck and the set.
 
 ## Running a sketch outside Operatour
 
-[`@sialk/shim`](https://www.npmjs.com/package/@sialk/shim) provides the same
+The shim in [`shim/`](../shim) provides the same
 global in a plain browser, off the microphone or an audio file, so a sketch can
 be written and tested without the application.
 
 ## Versioning
 
-`window.sialk.contractVersion` is semver and is the only thing a sketch should
+`window.operatour.contractVersion` is semver and is the only thing a sketch should
 branch on. **v1 is frozen**: additions are minor versions; removals, renames and
 changed meanings are major, and a major version is served alongside v1 rather
 than replacing it.
 
-The full specification is at <https://www.sialk.net/contract>.
+The full specification is at [`contract/`](../contract).
 
 MIT licensed.

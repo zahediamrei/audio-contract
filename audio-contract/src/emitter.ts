@@ -1,4 +1,4 @@
-import type { SialkEventMap, SialkEventName, SialkListener } from './types.js';
+import type { OperatourEventMap, OperatourEventName, OperatourListener } from './types.js';
 
 /**
  * The contract's event surface. Deliberately tiny: it exists so a sketch can
@@ -9,18 +9,18 @@ import type { SialkEventMap, SialkEventName, SialkListener } from './types.js';
  * inverse is that a sketch never takes the host down.
  */
 export class ContractEmitter {
-  readonly #listeners = new Map<SialkEventName, Set<(detail: unknown) => void>>();
-  readonly #onListenerError: (event: SialkEventName, error: unknown) => void;
+  readonly #listeners = new Map<OperatourEventName, Set<(detail: unknown) => void>>();
+  readonly #onListenerError: (event: OperatourEventName, error: unknown) => void;
 
-  constructor(onListenerError?: (event: SialkEventName, error: unknown) => void) {
+  constructor(onListenerError?: (event: OperatourEventName, error: unknown) => void) {
     this.#onListenerError =
       onListenerError ??
       ((event, error) => {
-        console.error(`[sialk] listener for "${event}" threw`, error);
+        console.error(`[operatour] listener for "${event}" threw`, error);
       });
   }
 
-  on = <E extends SialkEventName>(event: E, listener: SialkListener<E>): (() => void) => {
+  on = <E extends OperatourEventName>(event: E, listener: OperatourListener<E>): (() => void) => {
     let set = this.#listeners.get(event);
     if (!set) {
       set = new Set();
@@ -30,11 +30,11 @@ export class ContractEmitter {
     return () => this.off(event, listener);
   };
 
-  off = <E extends SialkEventName>(event: E, listener: SialkListener<E>): void => {
+  off = <E extends OperatourEventName>(event: E, listener: OperatourListener<E>): void => {
     this.#listeners.get(event)?.delete(listener as (detail: unknown) => void);
   };
 
-  emit<E extends SialkEventName>(event: E, detail: SialkEventMap[E]): void {
+  emit<E extends OperatourEventName>(event: E, detail: OperatourEventMap[E]): void {
     const set = this.#listeners.get(event);
     if (!set || set.size === 0) return;
     // Copy: a listener may unsubscribe itself while we are iterating.
@@ -47,7 +47,7 @@ export class ContractEmitter {
     }
   }
 
-  listenerCount(event: SialkEventName): number {
+  listenerCount(event: OperatourEventName): number {
     return this.#listeners.get(event)?.size ?? 0;
   }
 

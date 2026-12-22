@@ -5,7 +5,7 @@
 // find is a property of the machine, and it will not move when the projector
 // does.
 //
-// Audio: `sialk.level` and the bands are on `window.sialk`; this one stays
+// Audio: `operatour.level` and the bands are on `window.operatour`; this one stays
 // still on purpose so the frame cost is readable.
 const N = 600;
 let angle = 0;

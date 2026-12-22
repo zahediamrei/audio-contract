@@ -1,6 +1,6 @@
 # Examples
 
-Working sketches for the Sialk audio contract.
+Working sketches for the Operatour audio contract.
 
 **Two kinds of thing live here, and they are not interchangeable.**
 
@@ -52,8 +52,8 @@ less often and everything else keeps moving. Three layers together —
 To see it yourself, add the three folders to Operatour as layers — drop them on
 the window together, or one at a time.
 
-**Contract pages** are the documentation: every one reads `window.sialk` and
-nothing else, and runs in a plain browser through `@sialk/shim`. They are how
+**Contract pages** are the documentation: every one reads `window.operatour` and
+nothing else, and runs in a plain browser through `@brcl/shim`. They are how
 the contract is shown and tested. **They are not layers** — Operatour will list one
 and refuse to start it, naming the version its runtime arrives in, because a
 page is a platform rather than a kind.
@@ -64,25 +64,25 @@ npx serve examples     # any static server works; then open /inspector/
 
 The pages are served rather than opened directly because microphone access
 needs `localhost` or HTTPS — a local server qualifies; `file://` does not.
-Everything they load ships in this folder: the shim (`sialk-shim.js`) and the
+Everything they load ships in this folder: the shim (`operatour-shim.js`) and the
 stylesheet sit beside the pages.
 
 | Page               | What it is for                                                                                     |
 | ------------------ | -------------------------------------------------------------------------------------------------- |
 | `inspector/`       | Every field of the contract, live. Start here — confirm audio is arriving before writing a sketch. |
 | `minimal/`         | Raw WebGL2, no libraries. The contract integration is four lines.                                  |
-| `three/`           | A Three.js scene driven by bands, onsets and beats. Loads Three.js from a CDN. The page runs in any browser today. Operatour plays Three.js since 0.2.0, as a folder with a `scene.js` that exports a function: https://www.sialk.net/operatour/docs/writing-three |
+| `three/`           | A Three.js scene driven by bands, onsets and beats. Loads Three.js from a CDN. The page runs in any browser today. Operatour plays Three.js since 0.2.0, as a folder with a `scene.js` that exports a function: https://www.brcl.uk/operatour/docs/writing-three |
 | `existing-sketch/` | The same sketch before and after conversion, with the `draw()` function identical in both.         |
 
 ## Writing your own
 
 ```html
-<meta name="sialk-contract" content="1" />
+<meta name="operatour-contract" content="1" />
 <script type="module">
-  import { installShim } from '/sialk-shim.js';
+  import { installShim } from '/operatour-shim.js';
 
   await installShim({ source: 'microphone' });
-  const { audio, transport, output } = window.sialk;
+  const { audio, transport, output } = window.operatour;
 
   requestAnimationFrame(function frame() {
     // audio.level, audio.bass, audio.spectrum, audio.onBeat, audio.hits …
@@ -97,7 +97,7 @@ in an off-screen browser and there is nothing to click. Branch on whether the
 contract is already there:
 
 ```js
-if (window.sialk)
+if (window.operatour)
   run(); // hosted — start now
 else
   button.onclick = async () => {
@@ -111,7 +111,7 @@ Three more things that are easy to get wrong:
 
 - **Destructure once, at startup.** The contract guarantees `audio`, `transport`
   and `output` are the same objects for the sketch's whole life, mutated in
-  place. Re-reading `window.sialk.audio` every frame is not wrong, just pointless.
+  place. Re-reading `window.operatour.audio` every frame is not wrong, just pointless.
 - **Drive animation from `transport.elapsed`, not `transport.time`.** `elapsed`
   only ever increases. `time` is the show's position and jumps when a performer
   scrubs or cues — which is sometimes exactly what you want, deliberately.

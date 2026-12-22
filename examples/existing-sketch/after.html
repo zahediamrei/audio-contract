@@ -3,9 +3,9 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="sialk-contract" content="1" />
+    <meta name="operatour-contract" content="1" />
     <title>After — the same sketch on the contract</title>
-    <!--sialk:fonts-->
+    <!--operatour:fonts-->
     <link rel="stylesheet" href="../site.css" />
     <style>
       /* Only what is specific to a fullscreen sketch. Everything else is site.css. */
@@ -22,7 +22,7 @@
     </style>
   </head>
   <body>
-    <!--sialk:backlink-->
+    <!--operatour:backlink-->
     <canvas id="c"></canvas>
     <div class="sketch-tag">after — 4 lines, and it runs on stage</div>
     <div class="sketch-start" id="start">Click anywhere to start</div>
@@ -34,7 +34,7 @@
       const start = document.getElementById('start');
 
       function begin() {
-        const { audio, transport, output } = window.sialk;
+        const { audio, transport, output } = window.operatour;
         requestAnimationFrame(function frame() {
           draw(
             { bands: audio.spectrum, level: audio.level, beat: audio.onBeat },
@@ -46,7 +46,7 @@
         });
       }
 
-      if (window.sialk) {
+      if (window.operatour) {
         // Hosted: the contract is already installed and there is no gesture to
         // wait for. A sketch that insists on a click cannot run on stage.
         start.remove();
@@ -58,7 +58,7 @@
           // Loaded only when running outside a host. A hosted sketch must not
           // hard-depend on the shim: it is not served from the sketch's own
           // origin, and a failed static import stops the whole module.
-          const { installShim } = await import('../sialk-shim.js');
+          const { installShim } = await import('../operatour-shim.js');
           await installShim({ source: 'microphone' });
           // ───────────────────────────────────────────────────────────────
           begin();

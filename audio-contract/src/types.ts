@@ -1,7 +1,7 @@
 import type { ParameterDescriptor, ParameterValue } from './parameters/index.js';
 
 /**
- * The v1.0.0 surface of `window.sialk`, verbatim.
+ * The v1.0.0 surface of `window.operatour`, verbatim.
  *
  * Everything here is guaranteed present and of the stated type from before the
  * sketch's first line runs. Silence is 0, never undefined, null or NaN.
@@ -12,7 +12,7 @@ import type { ParameterDescriptor, ParameterValue } from './parameters/index.js'
  * Added in v1.2. The same estimators as the master fields, so `stems[i].bass`
  * and `audio.bass` are the same kind of number.
  */
-export interface SialkStem {
+export interface OperatourStem {
   /** 0..1 broadband loudness of this stem alone, perceptual, asymmetrically smoothed. */
   readonly level: number;
   /** 0..1, ~20–250 Hz. */
@@ -23,7 +23,7 @@ export interface SialkStem {
   readonly high: number;
 }
 
-export interface SialkAudio {
+export interface OperatourAudio {
   /** 0..1 broadband loudness, perceptual, asymmetrically smoothed. */
   readonly level: number;
   /** 0..1, ~20–250 Hz. */
@@ -86,7 +86,7 @@ export interface SialkAudio {
    * **Always `MAX_STEMS` (8) entries, whatever the input carries** — the same
    * identity rule as `spectrum`: the array and every object in it exist from
    * before the sketch's first line and are refilled in place, so
-   * `const drums = sialk.audio.stems[0]` at startup stays live for the whole
+   * `const drums = operatour.audio.stems[0]` at startup stays live for the whole
    * show. Entries at index `stemCount` and beyond read all zeros.
    *
    * Stems are **ordered, not named**: stem *n* is channels 2n and 2n+1 of the
@@ -94,7 +94,7 @@ export interface SialkAudio {
    * second one to disagree with it. Which instrument is stem 0 is a fact about
    * tonight's session, and the sketch author documents their own assumption.
    */
-  readonly stems: readonly SialkStem[];
+  readonly stems: readonly OperatourStem[];
   /**
    * How many entries of `stems` are real — 0 when no multichannel input is
    * configured, which is every machine until the operator sets one up.
@@ -104,7 +104,7 @@ export interface SialkAudio {
   readonly stemCount: number;
 }
 
-export interface SialkTransport {
+export interface OperatourTransport {
   /** Seconds. Show position — may be scrubbed, cued or reset. */
   readonly time: number;
   /** Seconds since this sketch loaded. Monotonic. Drive animation from this. */
@@ -116,7 +116,7 @@ export interface SialkTransport {
   readonly running: boolean;
 }
 
-export interface SialkOutput {
+export interface OperatourOutput {
   /** Pixels of the surface actually being composited. */
   readonly width: number;
   readonly height: number;
@@ -124,13 +124,13 @@ export interface SialkOutput {
   readonly fps: number;
 }
 
-export interface SialkHost {
-  /** `'sialk'` in the application, `'shim'` under @sialk/shim, or a third-party host's own name. */
+export interface OperatourHost {
+  /** `'operatour'` in the application, `'shim'` under @brcl/shim, or a third-party host's own name. */
   readonly name: string;
   readonly version: string;
 }
 
-export interface SialkParameters {
+export interface OperatourParameters {
   /**
    * Declares what this sketch exposes. Idempotent, and safe to call again to
    * add a parameter or change a descriptor — a value that the new descriptor
@@ -143,9 +143,9 @@ export interface SialkParameters {
   readonly declared: Readonly<Record<string, ParameterDescriptor>>;
 }
 
-export type SialkEventName = 'beat' | 'onset' | 'resize' | 'transport' | 'parameter';
+export type OperatourEventName = 'beat' | 'onset' | 'resize' | 'transport' | 'parameter';
 
-export interface SialkEventMap {
+export interface OperatourEventMap {
   beat: { bpm: number; confidence: number };
   onset: { hits: number; strength: number };
   resize: { width: number; height: number };
@@ -153,21 +153,21 @@ export interface SialkEventMap {
   parameter: { name: string; value: ParameterValue };
 }
 
-export type SialkListener<E extends SialkEventName> = (detail: SialkEventMap[E]) => void;
+export type OperatourListener<E extends OperatourEventName> = (detail: OperatourEventMap[E]) => void;
 
-export interface SialkGlobal {
+export interface OperatourGlobal {
   /** Semver. The only thing a sketch should branch on. */
   readonly contractVersion: string;
-  readonly host: SialkHost;
-  readonly audio: SialkAudio;
-  readonly transport: SialkTransport;
-  readonly output: SialkOutput;
-  readonly parameters: SialkParameters;
+  readonly host: OperatourHost;
+  readonly audio: OperatourAudio;
+  readonly transport: OperatourTransport;
+  readonly output: OperatourOutput;
+  readonly parameters: OperatourParameters;
   /** Returns its own unsubscribe function, so a sketch need not keep the listener reference. */
-  on<E extends SialkEventName>(event: E, listener: SialkListener<E>): () => void;
-  off<E extends SialkEventName>(event: E, listener: SialkListener<E>): void;
+  on<E extends OperatourEventName>(event: E, listener: OperatourListener<E>): () => void;
+  off<E extends OperatourEventName>(event: E, listener: OperatourListener<E>): void;
 }
 
 declare global {
-  var sialk: SialkGlobal | undefined;
+  var operatour: OperatourGlobal | undefined;
 }

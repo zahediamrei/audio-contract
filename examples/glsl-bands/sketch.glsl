@@ -1,14 +1,14 @@
-// A GLSL layer, in the shape Sialk plays: one folder, one `sketch.glsl`, and
+// A GLSL layer, in the shape Operatour plays: one folder, one `sketch.glsl`, and
 // no page, no loop and no boilerplate anywhere.
 //
-// Everything below `sialk` comes from the audio contract v1 and is supplied by
+// Everything below `operatour` comes from the audio contract v1 and is supplied by
 // the host as uniforms. Nothing here is imported, declared or polled — the
 // values are simply there, updated once per composited frame.
 //
-// Drop the folder on Sialk and play music at it.
+// Drop the folder on Operatour and play music at it.
 
 void main() {
-  vec2 uv = gl_FragCoord.xy / sialkResolution;
+  vec2 uv = gl_FragCoord.xy / operatourResolution;
 
   // Twenty-four bars across the frame.
   float bar = floor(uv.x * 24.0) / 24.0;
@@ -18,7 +18,7 @@ void main() {
   // and a very loud one disappears with it. Two thirds of the height for the
   // loudest thing the spectrum reports leaves the top of the frame meaning
   // something, and it is the first thing to change if these look short.
-  float height = sialkBand(bar) * 0.66;
+  float height = operatourBand(bar) * 0.66;
   float lit = step(uv.y, height);
 
   // The bands colour it: bass low and warm, high up and cold.
@@ -31,10 +31,10 @@ void main() {
   // than with a timer — but adding it to the whole frame's alpha painted a
   // solid sheet over everything on every beat, and a layer that goes opaque
   // four times a bar is not a layer anybody can stack under.
-  float pulse = (1.0 - sialkBeatPhase) * step(1.0, sialkBpm);
+  float pulse = (1.0 - operatourBeatPhase) * step(1.0, operatourBpm);
 
   // Transparent where it does not paint, so the layers under it show through:
   // the project decision record, and the whole reason a stack works.
-  float alpha = lit * (0.30 + 0.45 * sialkLevel + 0.25 * pulse);
+  float alpha = lit * (0.30 + 0.45 * operatourLevel + 0.25 * pulse);
   fragColor = vec4(tint * alpha, alpha);
 }
